@@ -1,0 +1,19 @@
+<div>
+    @for(model of store.modelEntities(); track model.id){
+    <div class="card mb-3" style="max-width: 18rem;">
+        <div class="card-header">{{ model.producer }}</div>
+        <div class="card-body">
+            <h5 class="card-title">{{ model.name }}</h5>
+            <p class="card-text">{{ model.code }}</p>
+            <div class="row g-2">
+                <div class="col-6">
+                    <button class="btn btn-primary w-100" [routerLink]="['edit', model.id]">Edit</button>
+                </div>
+                <div class="col-6">
+                    <button class="btn btn-danger w-100">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
