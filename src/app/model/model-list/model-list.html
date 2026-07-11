@@ -1,6 +1,20 @@
-<div>
+<div class="header mb-3">
+    <div>
+        <h5>Cards</h5>
+    </div>
+    <div class="row g-2">
+        <div class="col-auto">
+            <input type="search" class="form-control" [ngModel]="store.filter()"
+                (ngModelChange)="store.updateFilter($event)" placeholder="Search by name...">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-success" [routerLink]="['add']">Add</button>
+        </div>
+    </div>
+</div>
+<div class="list">
     @for(model of store.modelEntities(); track model.id){
-    <div class="card mb-3" style="max-width: 18rem;">
+    <div class="card m-3 col-3" style="max-width: 18rem;">
         <div class="card-header">{{ model.producer }}</div>
         <div class="card-body">
             <h5 class="card-title">{{ model.name }}</h5>
@@ -10,10 +24,12 @@
                     <button class="btn btn-primary w-100" [routerLink]="['edit', model.id]">Edit</button>
                 </div>
                 <div class="col-6">
-                    <button class="btn btn-danger w-100">Delete</button>
+                    <button class="btn btn-danger w-100" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="delete(model.id)">Delete</button>
                 </div>
             </div>
         </div>
     </div>
     }
 </div>
+
+<app-confirm [header]="dialogHeader()" [title]="dialogTitleDelete()" (result)="deleteDialogResult($event)"></app-confirm>

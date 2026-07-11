@@ -1,17 +1,62 @@
-<form (ngSubmit)="save()">
+<form>
     <div class="mb-3">
         <label for="name" class="form-label">Name</label>
-        <input type="text" id="name" class="form-control" [formField]="form.name">
+        <div class="d-flex align-items-center gap-2">
+            <input type="text" id="name" class="form-control" [formField]="form.name"
+                [ngClass]="{'is-invalid': form.name().touched() && form.name().invalid()}">
+            <i class="bi bi-question-circle text-secondary"></i>
+        </div>
+        <app-form-error [field]="form.name()"></app-form-error>
     </div>
     <div class="mb-3">
         <label for="producer" class="form-label">Producer</label>
-        <input type="text" id="producer" class="form-control" [formField]="form.producer">
+        <input type="text" id="producer" class="form-control" [formField]="form.producer"
+            [ngClass]="{'is-invalid': form.producer().touched() && form.producer().invalid()}">
+        <app-form-error [field]="form.producer()"></app-form-error>
     </div>
     <div class="mb-3">
         <label for="code" class="form-label">Code</label>
-        <input type="text" id="code" class="form-control" [formField]="form.code">
+        <input type="text" id="code" class="form-control" [formField]="form.code"
+            [ngClass]="{'is-invalid': form.code().touched() && form.code().invalid()}">
+        <app-form-error [field]="form.code()"></app-form-error>
+    </div>
+    <div class="mb-3">
+        <label for="code" class="form-label">Year</label>
+        <input type="number" id="code" class="form-control" [formField]="form.year"
+            [ngClass]="{'is-invalid': form.year().touched() && form.year().invalid()}">
+        <app-form-error [field]="form.year()"></app-form-error>
+    </div>
+    <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input type="number" id="price" class="form-control" [formField]="form.price"
+            [ngClass]="{'is-invalid': form.price().touched() && form.price().invalid()}">
+        <app-form-error [field]="form.price()"></app-form-error>
+    </div>
+    <div class="mb-3">
+        <label for="couponCode" class="form-label">Coupon</label>
+        <input type="text" id="couponCode" class="form-control" [formField]="form.couponCode"
+            [ngClass]="{'is-invalid': form.couponCode().touched() && form.couponCode().invalid()}">
+        @for(reason of form.couponCode().disabledReasons(); track reason) {
+        <div>{{ reason.message }}</div>
+        }
     </div>
     <div>
-        <button type="submit" class="btn btn-primary">Save</button>
+        @if (submitted() && allErrors().length) {
+        <div class="alert alert-danger">
+            <ul>
+                @for (error of allErrors(); track error) {
+                <li>{{ error.message }}</li>
+                }
+            </ul>
+        </div>
+        }
+    </div>
+    <div class="row g-2 col-12">
+        <div class="col-auto">
+            <button type="button" class="btn btn-primary" (click)="save()">Save</button>
+        </div>
+        <div class="col-auto">
+            <button type="button" class="btn btn-primary" [routerLink]="['/model']">Back</button>
+        </div>
     </div>
 </form>
